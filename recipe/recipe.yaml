@@ -3,7 +3,7 @@ schema_version: 1
 
 context:
   name: types-pytz
-  version: "2026.6.0.20261122"
+  version: "2026.6.0.20261202"
 
 package:
   name: ${{ name | lower }}
@@ -11,7 +11,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/types_pytz-${{ version }}.tar.gz
-  sha256: 863e808dbabce6050733a89315d506f7cc4eca2f1e95dd4fa2a83c3f9416aa4c
+  sha256: 618f17f560cb85ddecde6a3e28c36ae9c860a8cc7f6e2b2b1007f659e3cfa8cf
 
 build:
   number: 0
