@@ -2,42 +2,47 @@
 schema_version: 1
 
 context:
-  name: types-pytz
   version: "2026.6.0.20261223"
 
 package:
-  name: ${{ name | lower }}
+  name: types-pytz
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/types_pytz-${{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/t/types-pytz/types_pytz-${{ version }}.tar.gz
   sha256: 63c6ae3eb5231fdad5864c241a62fd7925c9d99fdaf44d95a0a7820efe413425
 
 build:
   number: 0
   noarch: python
   script:
-    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --check-build-dependencies
 
 requirements:
   host:
-    - python ${{ python_min }}.*
-    - setuptools
     - pip
+    - python ${{ python_min }}.*
+    - setuptools >=82.0.1
   run:
     - python >=${{ python_min }}
 
 tests:
   - package_contents:
+      strict: true
       site_packages:
-        - pytz-stubs/__init__.pyi
+        - pytz-stubs/*.pyi
+        - pytz-stubs/{py.typed,METADATA.toml}
+        - types_pytz-${{ version }}.dist-info/**
   - python:
       imports: []
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - ${{ python_check_max }}.*
 
 about:
-  homepage: https://github.com/python/typeshed
+  homepage: https://pypi.org/project/types-pytz
+  repository: https://github.com/python/typeshed/tree/main/stubs/pytz
   summary: Typing stubs for pytz
   license: Apache-2.0 AND MIT
   license_file: LICENSE
